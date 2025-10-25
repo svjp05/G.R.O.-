@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="header">
+    <text class="title">幽灵黑白棋</text>
+    <text class="subtitle">策略的艺术</text>
+  </view>
+
+  <view class="menu-container">
+    <button class="menu-button primary" bindtap="startSinglePlayerGame">单人游戏</button>
+    <button class="menu-button" bindtap="startMultiPlayerGame">多人游戏</button>
+    <button class="menu-button" bindtap="createRoom">创建房间</button>
+  </view>
+
+  <view class="footer">
+    <text class="copyright">© 2025 幽灵黑白棋小程序</text>
+  </view>
+</view>

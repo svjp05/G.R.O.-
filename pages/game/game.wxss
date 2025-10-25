@@ -1,0 +1,357 @@
+/* pages/game/game.wxss */
+
+/* 游戏容器 */
+.game-container {
+  width: 100%;
+  padding: 20rpx;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 游戏状态栏 */
+.game-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 600rpx;
+  margin-bottom: 20rpx;
+  padding: 16rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+}
+
+.current-player {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.player-indicator {
+  margin-right: 8rpx;
+}
+
+.player-text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.status-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.timer {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+}
+
+.score-item {
+  display: flex;
+  align-items: center;
+}
+
+.score-separator {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #666;
+  margin: 0 10rpx;
+}
+
+.score {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 棋子样式 */
+.piece {
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 10; /* 提高层级确保可见 */
+  animation: pieceAppear 0.3s ease-in-out;
+  display: block !important;
+}
+
+/* 调试文本样式 */
+.debug-text {
+  font-size: 20rpx;
+  color: red;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+
+/* 调试信息样式 */
+.debug-info {
+  margin-bottom: 10rpx;
+  padding: 10rpx;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #333;
+  display: block;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+@keyframes pieceAppear {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.black-piece {
+  background-color: #000;
+  border: 4rpx solid #333;
+}
+
+.white-piece {
+  background-color: #fff;
+  border: 4rpx solid #ddd;
+  background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8), rgba(255,255,255,0));
+}
+
+.small {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+/* 等待对手提示 */
+.waiting-notice {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  background-color: rgba(52, 152, 219, 0.1);
+  border: 2rpx solid #3498db;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.waiting-text {
+  font-size: 28rpx;
+  color: #2980b9;
+}
+
+/* 游戏棋盘 */
+:root {
+  --board-size: 8;
+  --cell-percentage: calc(100% / var(--board-size));
+}
+
+.game-board {
+  width: 100%;
+  max-width: 600rpx;
+  background-color: #008000;
+  border: 8rpx solid #006400;
+  border-radius: 12rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.board-grid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%; /* 保持正方形 */
+  position: relative;
+}
+
+.board-row {
+  display: flex;
+  width: 100%;
+  height: 12.5%; /* 直接使用百分比确保兼容性 */
+  position: absolute;
+}
+
+.board-row:nth-child(1) { top: 0; }
+.board-row:nth-child(2) { top: 12.5%; }
+.board-row:nth-child(3) { top: 25%; }
+.board-row:nth-child(4) { top: 37.5%; }
+.board-row:nth-child(5) { top: 50%; }
+.board-row:nth-child(6) { top: 62.5%; }
+.board-row:nth-child(7) { top: 75%; }
+.board-row:nth-child(8) { top: 87.5%; }
+
+.board-cell {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* 棋盘网格线增强 */
+.board-grid {
+  background-image: 
+    linear-gradient(to right, #006400 1rpx, transparent 1rpx),
+    linear-gradient(to bottom, #006400 1rpx, transparent 1rpx);
+  background-size: 12.5% 12.5%; /* 8等分，直接使用百分比确保兼容性 */
+  background-position: 0 0;
+}
+
+.cell-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-color: transparent;
+  z-index: 1;
+}
+
+/* 有效落子提示 */
+.valid-move-indicator {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* 游戏控制按钮 */
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600rpx;
+  margin-top: 30rpx;
+  gap: 20rpx;
+}
+
+.control-btn {
+  flex: 1;
+  padding: 20rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.restart-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.restart-btn:active {
+  background-color: #2980b9;
+}
+
+.exit-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.exit-btn:active {
+  background-color: #c0392b;
+}
+
+/* 游戏模式信息 */
+.game-mode-info {
+  margin-top: 20rpx;
+  padding: 16rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 8rpx;
+}
+
+.mode-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 时间警告 */
+.time-warning {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(231, 76, 60, 0.9);
+  color: white;
+  padding: 20rpx 40rpx;
+  border-radius: 12rpx;
+  z-index: 1000;
+  animation: blink 1s infinite;
+}
+
+.warning-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 响应式调整 */
+@media (min-width: 768px) {
+  .game-container {
+    padding: 40rpx;
+  }
+  
+  .game-board {
+    max-width: 700rpx;
+  }
+  
+  .piece {
+    width: 80rpx;
+    height: 80rpx;
+  }
+  
+  .small {
+    width: 56rpx;
+    height: 56rpx;
+  }
+}

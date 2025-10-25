@@ -1,0 +1,96 @@
+<!-- pages/game/game.wxml -->
+<view class="game-container">
+  <!-- 调试信息显示 -->
+  <view class="debug-info">
+    <text>调试信息：</text>
+    <text>棋盘数据: {{board ? '存在' : '不存在'}}</text>
+    <text>中心棋子: {{board && board[3] && board[3][3] ? board[3][3] : '-'}}-{{board && board[3] && board[3][4] ? board[3][4] : '-'}}-{{board && board[4] && board[4][3] ? board[4][3] : '-'}}-{{board && board[4] && board[4][4] ? board[4][4] : '-'}}</text>
+  </view>
+  
+  <!-- 游戏状态栏 -->
+  <view class="game-status">
+    <view class="status-left">
+      <text class="current-player">当前玩家：</text>
+      <view class="player-indicator {{currentPlayer === 'B' ? 'black' : 'white'}}">
+        <view class="piece {{currentPlayer === 'B' ? 'black-piece' : 'white-piece'}}"></view>
+      </view>
+      <text class="player-text">{{currentPlayer === 'B' ? '黑棋' : '白棋'}}</text>
+    </view>
+    
+    <view class="status-center" wx:if="{{gameMode === 'single'}}">
+      <text class="timer">{{remainingTime}}s</text>
+    </view>
+    
+    <view class="status-right">
+      <view class="score-item">
+        <view class="piece black-piece small"></view>
+        <text class="score">{{blackScore}}</text>
+      </view>
+      <text class="score-separator">:</text>
+      <view class="score-item">
+        <text class="score">{{whiteScore}}</text>
+        <view class="piece white-piece small"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 等待对手提示（多人模式） -->
+  <view class="waiting-notice" wx:if="{{gameMode === 'room' && !opponentReady}}">
+    <text class="waiting-text">{{isCreator ? '等待对手加入...' : '连接到房间...'}}</text>
+  </view>
+
+  <!-- 游戏棋盘 -->
+  <view class="game-board">
+    <view class="board-grid">
+      <view 
+        wx:for="{{board}}" 
+        wx:for-item="row" 
+        wx:for-index="rowIndex" 
+        wx:key="rowIndex"
+        class="board-row"
+      >
+        <view 
+          wx:for="{{row}}" 
+          wx:for-item="cell" 
+          wx:for-index="colIndex" 
+          wx:key="colIndex"
+          class="board-cell"
+          data-row="{{rowIndex}}"
+          data-col="{{colIndex}}"
+          bindtap="onCellTap"
+        >
+          <view class="cell-content">
+            <!-- 显示棋子 -->
+            <view wx:if="{{cell === 'B'}}" class="piece black-piece" style="display: block;"></view>
+            <view wx:elif="{{cell === 'W'}}" class="piece white-piece" style="display: block;"></view>
+            <!-- 调试信息 -->
+            <text wx:if="{{cell !== null && cell !== 'B' && cell !== 'W'}}" class="debug-text">{{cell}}</text>
+            
+            <!-- 显示有效落子提示 -->
+            <view 
+              wx:if="{{cell === null && gameStatus === 'playing' && isValidMoveForTemplate(rowIndex, colIndex, currentPlayer)}}" 
+              class="valid-move-indicator"
+            ></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏控制按钮 -->
+  <view class="game-controls">
+    <button class="control-btn restart-btn" bindtap="restartGame">重新开始</button>
+    <button class="control-btn exit-btn" bindtap="exitGame">退出游戏</button>
+  </view>
+
+  <!-- 游戏模式显示 -->
+  <view class="game-mode-info">
+    <text wx:if="{{gameMode === 'single'}}" class="mode-text">单人游戏模式</text>
+    <text wx:elif="{{gameMode === 'room'}}" class="mode-text">房间模式 - ID: {{roomId}}</text>
+  </view>
+
+  <!-- 时间警告提示 -->
+  <view class="time-warning" wx:if="{{showTimeWarning}}">
+    <text class="warning-text">时间不多了！</text>
+  </view>
+</view>
